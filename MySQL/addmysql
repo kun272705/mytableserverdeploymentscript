@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-dnf install mysql8.4-server
+dnf install -y mysql8.4-server
 
 systemctl start mysqld
 
