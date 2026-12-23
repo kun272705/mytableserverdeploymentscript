@@ -1,0 +1,10 @@
+#!/bin/bash
+
+set -euo pipefail
+
+dnf install mysql8.4-server
+
+systemctl enable mysqld
+
+systemctl start mysqld
+
