@@ -4,7 +4,9 @@ set -euo pipefail
 
 dnf install mysql8.4-server
 
+systemctl start mysqld
+
 systemctl enable mysqld
 
-systemctl start mysqld
+mysql_secure_installation
 
