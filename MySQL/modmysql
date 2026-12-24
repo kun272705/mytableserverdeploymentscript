@@ -2,8 +2,6 @@
 
 set -euo pipefail
 
-mysql_secure_installation
-
 username=yoursql
 
 read -p "password: " password
