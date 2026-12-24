@@ -8,18 +8,3 @@ systemctl start mysqld
 
 systemctl enable mysqld
 
-mysql_secure_installation
-
-read -p "username: " username
-read -p "password: " password
-
-mysql -u root -p <<-EOF
-
-	CREATE USER '$username'@'%' IDENTIFIED BY '$password';
-
-	CREATE DATABASE $username;
-
-	GRANT ALL ON $username.* TO '$username'@'%';
-
-EOF
-

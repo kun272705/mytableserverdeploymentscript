@@ -1,0 +1,22 @@
+#!/bin/bash
+
+set -euo pipefail
+
+mysql_secure_installation
+
+username=yoursql
+
+read -p "password: " password
+
+database=$username
+
+mysql -u root -p <<-EOF
+
+	CREATE USER '$username'@'%' IDENTIFIED BY '$password';
+
+	CREATE DATABASE $database;
+
+	GRANT ALL ON $database.* TO '$username'@'%';
+
+EOF
+
