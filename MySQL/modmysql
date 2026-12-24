@@ -2,25 +2,7 @@
 
 set -euo pipefail
 
-username=yoursql
-password=
-database=yoursql
+sed -i -e "s/socket=\/var\/lib\/mysql\/mysql.sock/bind_address=0.0.0.0,::/" /etc/my.cnf.d/mysql-server.cnf
 
-if [[ -z $password ]]; then
-
-	printf "password emtpy\n"
-
-	exit 1
-
-fi
-
-mysql -u root -p <<-EOF
-
-	CREATE USER '${username}'@'%' IDENTIFIED BY '${password}';
-
-	CREATE DATABASE ${database};
-
-	GRANT ALL ON ${database}.* TO '${username}'@'%';
-
-EOF
+systemctl restart mysqld
 
