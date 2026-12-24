@@ -4,7 +4,7 @@ set -euo pipefail
 
 tag=$(date +%Y%m%d%H%M%S)
 
-sed -i".old.${tag}" -e "s/#PermitRootLogin prohibit-password/PermitRootLogin no/" -e "s/#PasswordAuthentication yes/PasswordAuthentication no/" /etc/ssh/sshd_config
+sed -i".old.${tag}" -e "s/^#PermitRootLogin prohibit-password/PermitRootLogin no/" -e "s/^#PasswordAuthentication yes/PasswordAuthentication no/" /etc/ssh/sshd_config
 
 diff "/etc/ssh/sshd_config.old.${tag}" /etc/ssh/sshd_config || true
 
