@@ -2,9 +2,13 @@
 
 set -euo pipefail
 
-sed -i "s/#PermitRootLogin prohibit-password/PermitRootLogin no/" /etc/ssh/sshd_config
+tag=$(date +%Y%m%d%H%M%S)
 
-sed -i "s/#PasswordAuthentication yes/PasswordAuthentication no/" /etc/ssh/sshd_config
+sed -i".backup.${tag}" -e "s/#PermitRootLogin prohibit-password/PermitRootLogin no/" -e "s/#PasswordAuthentication yes/PasswordAuthentication no/" /etc/ssh/sshd_config
+
+diff "/etc/ssh/sshd_config.backup.${tag}" /etc/ssh/sshd_config || true
 
 systemctl restart sshd
+
+systemctl status sshd
 
