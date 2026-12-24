@@ -4,9 +4,9 @@ set -euo pipefail
 
 tag=$(date +%Y%m%d%H%M%S)
 
-sed -i ".backup.${tag}" -e "s/socket=\/var\/lib\/mysql\/mysql.sock/bind_address=*/" /etc/my.cnf.d/mysql-server.cnf
+sed -i".backup.${tag}" -e "s/socket=\/var\/lib\/mysql\/mysql.sock/bind_address=*/" /etc/my.cnf.d/mysql-server.cnf
 
-diff "/etc/my.cnf.d/mysql-server.cnf.backup.${tag}" /etc/my.cnf.d/mysql-server.cnf
+diff "/etc/my.cnf.d/mysql-server.cnf.backup.${tag}" /etc/my.cnf.d/mysql-server.cnf || true
 
 systemctl restart mysqld
 
