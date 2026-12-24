@@ -4,7 +4,7 @@ set -euo pipefail
 
 tag=$(date +%Y%m%d%H%M%S)
 
-sed -i".backup.${tag}" -e "s/SELINUX=enforcing/SELINUX=disabled/" /etc/selinux/config
+sed -i".old.${tag}" -e "s/SELINUX=enforcing/SELINUX=disabled/" /etc/selinux/config
 
-diff "/etc/selinux/config.backup.${tag}" /etc/selinux/config
+diff "/etc/selinux/config.old.${tag}" /etc/selinux/config
 
