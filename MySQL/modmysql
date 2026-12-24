@@ -1,0 +1,24 @@
+#!/bin/bash
+
+set -euo pipefail
+
+username=yoursql
+password=
+database=yoursql
+
+if [[ -z $password ]]; then
+
+	exit 1
+
+fi
+
+mysql -u root -p <<-EOF
+
+	CREATE USER '${username}'@'%' IDENTIFIED BY '${password}';
+
+	CREATE DATABASE ${database};
+
+	GRANT ALL ON ${database}.* TO '${username}'@'%';
+
+EOF
+
