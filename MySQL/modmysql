@@ -2,7 +2,13 @@
 
 set -euo pipefail
 
-sed -i -e "s/socket=\/var\/lib\/mysql\/mysql.sock/bind_address=0.0.0.0,::/" /etc/my.cnf.d/mysql-server.cnf
+cp /etc/my.cnf.d/mysql-server.cnf /etc/my.cnf.d/mysql-server.cnf.default
+
+sed -i -e "s/socket=\/var\/lib\/mysql\/mysql.sock/bind_address=\*/" /etc/my.cnf.d/mysql-server.cnf
+
+cat /etc/my.cnf.d/mysql-server.cnf
 
 systemctl restart mysqld
+
+systemctl status mysqld
 
