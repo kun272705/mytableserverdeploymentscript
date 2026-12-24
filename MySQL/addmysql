@@ -8,5 +8,7 @@ systemctl start mysqld
 
 systemctl enable mysqld
 
+systemctl status mysqld
+
 mysql_secure_installation
 
