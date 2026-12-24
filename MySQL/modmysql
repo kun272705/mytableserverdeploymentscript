@@ -12,3 +12,25 @@ systemctl restart mysqld
 
 systemctl status mysqld
 
+username=yoursql
+password=
+database=$username
+
+if [[ -z $password ]]; then
+
+	printf "password emtpy\n"
+
+	exit 1
+
+fi
+
+mysql -u root -p <<-EOF
+
+	CREATE USER '${username}'@'%' IDENTIFIED BY '${password}';
+
+	CREATE DATABASE ${database};
+
+	GRANT ALL ON ${database}.* TO '${username}'@'%';
+
+EOF
+
