@@ -25,12 +25,8 @@ if [[ -z $password ]]; then
 fi
 
 mysql -u root -p <<-EOF
-
 	CREATE USER '${username}'@'%' IDENTIFIED BY '${password}';
-
 	CREATE DATABASE ${database};
-
 	GRANT ALL ON ${database}.* TO '${username}'@'%';
-
 EOF
 
