@@ -8,6 +8,8 @@ database=yoursql
 
 if [[ -z $password ]]; then
 
+	printf "password emtpy\n"
+
 	exit 1
 
 fi
